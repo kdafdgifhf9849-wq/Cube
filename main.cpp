@@ -13,8 +13,11 @@ inline bool CUBE = false;
 // vars end
 
 // main func
-int main()
+int main(int argc, char* argv[])
 {
+	
+	filename = argv[argc - 1];
+	
 	while (true)
 	{
 		std::cout << "type .CUBE ON. to start and type .CUBE OFF. to end editing\ntype .CUBE EXIT. to exit" << std::endl << std::endl;
@@ -44,10 +47,6 @@ int main()
 				saves += line + "\n";
 			}
 		}
-		
-		std::cout << "type file the name" << std::endl << std::endl;
-		
-		std::cin >> filename;
 		
 		std::ofstream  outFile(filename);
 		if (outFile.is_open())
