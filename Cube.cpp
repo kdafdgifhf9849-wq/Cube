@@ -2,6 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <conio.h>
 // includes end
 
 // vars
@@ -17,44 +18,76 @@ int main(int argc, char* argv[])
 {
 	
 	filename = argv[argc - 1];
+	std::cout << "if you want now how Cube work type .CUBE HELP.";
 	
-	while (true)
+	while (std::getline(std::cin, line))
 	{
-		std::cout << "type .CUBE ON. to start and type .CUBE OFF. to end editing\ntype .CUBE EXIT. to exit" << std::endl << std::endl;
-		
-		while (std::getline(std::cin, line))
+		if (!CUBE && line == "CUBE HELP")
 		{
-			if (!CUBE && line == "CUBE ON")
-			{
-				CUBE = true;
-				saves.clear();
-				continue;
-			}
+			std::cout << "type .CUBE ON. to start and type .CUBE OFF. to end editing" << std::endl;
+			std::cout << "type .CUBE EXIT. to exit without save" << std::endl;
+			std::cout << "type .CUBE GET. to get inputs (up, down) and esc to complete the editing" << std::endl;
+			std::cout << std::endl;
+		}
+		
+		if (!CUBE && line == "CUBE ON")
+		{
+			std::cout << "\033[2J\033[H" << std::flush;
+			CUBE = true;
+			saves.clear();
+			continue;
+		}
+		
+		if (line == "CUBE EXIT")
+		{
+			return 0;
+		}
+		
+		if (CUBE && line == "CUBE OFF")
+		{
+			std::cout << "\033[1A\033[2K\r";
+			CUBE = false;
+			break;
+		}
+		
+		if (CUBE && line == "CUBE GET")
+		{
+			std::cout << "\033[1A\033[2K\r";
 			
-			if (!CUBE && line == "CUBE EXIT")
+			while (true)
 			{
-				return 0;
-			}
-			
-			if (CUBE && line == "CUBE OFF")
-			{
-				CUBE = false;
-				break;
-			}
-			
-			if (CUBE)
-			{
-				saves += line + "\n";
+				int Input = _getch();
+				
+				if (Input == 72)
+				{
+					std::cout << "\033[1A" << std::flush;
+				}
+				
+				else if (Input == 80)
+				{
+					std::cout << "\033[1B" << std::flush;
+				}
+				
+				else if (Input == 27)
+				{
+					break;
+				}
 			}
 		}
 		
-		std::ofstream  outFile(filename);
-		if (outFile.is_open())
+		if (CUBE)
 		{
-			outFile << saves;
-			outFile.close();
+			saves += line + "\n";
 		}
 	}
+	
+	std::ofstream  outFile(filename);
+	if (outFile.is_open())
+	{
+		outFile << saves;
+		outFile.close();
+	}
+
 	
 	return 0;
 }
