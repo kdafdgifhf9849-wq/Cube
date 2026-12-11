@@ -18,7 +18,7 @@ int main(int argc, char* argv[])
 {
 	
 	filename = argv[argc - 1];
-	std::cout << "if you want now how Cube work type .CUBE HELP.";
+	std::cout << "if you want now how Cube work type .CUBE HELP." << std::endl;
 	
 	while (std::getline(std::cin, line))
 	{
